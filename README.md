@@ -124,11 +124,19 @@ Production Compose supports bundled or shared database networks and resource lim
 
 Leave `ASSET_URL` unset for same-origin assets. To use a trusted static host,
 set e.g. `ASSET_URL=https://static.example.org/lab` before `npm run build` and
-when starting Laravel. Docker accepts `--build-arg ASSET_URL=...` and carries
-that value into PHP. Release builds read the public Actions variable of the
-same name. Keep the runtime value aligned with the build and rebuild to change
-it. Laravel uses this prefix for `asset()`, Filament assets and Vite entries.
-Vite also embeds it in bundled references.
+when starting Laravel. Keep the two values aligned and rebuild when the prefix
+changes. Laravel uses it for `asset()`, Filament assets and Vite entries. Vite
+also embeds it in bundled references.
+
+Docker accepts these public build arguments. Release builds read the matching
+GitHub Actions repository variables. Laravel can override `ASSET_URL` and
+`ASSET_PRECONNECT` at runtime.
+
+| Option | Default | Effect |
+| --- | --- | --- |
+| `ASSET_URL` | Unset | Serve assets from the application origin and omit connection hints. |
+| `ASSET_PRECONNECT` | `true` | Public pages and Filament send DNS prefetch and anonymous CORS preconnect hints for a valid HTTP(S) asset origin. The hints omit paths, queries and fragments. Set to `false` to disable both. |
+| `ASSET_BROTLI` | `true` | Build both Brotli and gzip files for Vite and published Filament assets. Set to `false` at build time for gzip only. |
 
 Before enabling, serve the matching public build, Filament JS and fonts, SVGs
 and published vendor assets under that prefix with correct MIME types and

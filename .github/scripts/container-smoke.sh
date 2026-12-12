@@ -86,6 +86,11 @@ verify_image() {
         test -z "$(find bootstrap/cache -maxdepth 1 -name "*.php" | head -n 1)"
         test ! -e public/hot
 
+        for assets in public/build/assets public/js; do
+            test -n "$(find "$assets" -name "*.js.gz" | head -n 1)"
+            test -n "$(find "$assets" -name "*.js.br" | head -n 1)"
+        done
+
         for binary in mysqldump pg_dump sqlite3; do
             command -v "$binary" > /dev/null
         done

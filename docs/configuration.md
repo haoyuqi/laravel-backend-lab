@@ -22,6 +22,8 @@ The application reads configuration from environment variables. Start from
 - `APP_KEY` encrypts cookies and other encrypted values. Generate it once and
   keep it stable.
 - `APP_URL` is the public application URL.
+- See [static asset settings](../README.md#hosting-static-assets-separately)
+  for `ASSET_URL`, `ASSET_PRECONNECT`, and the `ASSET_BROTLI` build option.
 - `APP_VERSION` is displayed in the admin dashboard. The container image sets it
   from the release tag; source deployments should set the released version.
 - `ADMIN_EMAILS` is the comma-separated production allowlist for the panel,
