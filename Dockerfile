@@ -2,6 +2,7 @@
 
 ARG PHP_VERSION=8.4
 ARG NODE_VERSION=24
+ARG ASSET_URL=
 
 FROM php:${PHP_VERSION}-fpm-alpine AS base
 
@@ -72,11 +73,13 @@ RUN npm ci --no-audit --no-fund
 COPY resources resources
 COPY --from=vendor /var/www/html/vendor ./vendor
 
+ARG ASSET_URL
 RUN npm run build \
     && node precompress.mjs public/build/assets
 
 FROM base AS runtime
 
+ARG ASSET_URL
 ARG APP_VERSION=dev
 ARG VCS_REF=local
 
@@ -91,6 +94,7 @@ ENV PHP_MEMORY_LIMIT=256M \
     PHP_OPCACHE_MEMORY=96 \
     PHP_FPM_MAX_CHILDREN=4 \
     APP_ENV=production \
+    ASSET_URL=${ASSET_URL} \
     APP_VERSION=${APP_VERSION} \
     LOG_CHANNEL=stderr \
     TELESCOPE_ENABLED=false \

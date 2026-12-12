@@ -141,6 +141,7 @@ jobs:
           provenance: false
           sbom: false
           build-args: |
+            ASSET_URL=${{ vars.ASSET_URL }}
             APP_VERSION=${{ steps.release.outputs.version }}
             VCS_REF=${{ needs.validate.outputs.sha }}
           cache-from: type=gha,scope=image-${{ matrix.arch }}
