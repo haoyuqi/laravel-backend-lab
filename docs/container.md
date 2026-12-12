@@ -44,6 +44,9 @@ build time and the base image packages are refreshed with `apk upgrade` in the
 same layer. Rebuild and redeploy the image to pick up security fixes; running
 containers never update their own packages.
 
+For asset build arguments and runtime overrides, see
+[Hosting static assets separately](../README.md#hosting-static-assets-separately).
+
 Two asset groups are deliberately excluded. The admin panel sets `viteTheme()`,
 so Filament's default theme under `public/css/filament` is published and removed
 in the same layer. Telescope and Horizon dashboard bundles under `public/vendor`

@@ -6,6 +6,8 @@
 
     <meta name="csrf-token" content="{{ csrf_token() }}">
 
+    @include('partials.asset-preconnect')
+
     <title>@yield('title')</title>
 
     @stack('head')

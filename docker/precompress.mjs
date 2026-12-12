@@ -16,6 +16,7 @@ if (!dir) {
 // Already-compressed formats gain nothing and would only bloat the image.
 const skip = /\.(gz|br|woff2?|png|jpe?g|gif|ico|webp|avif)$/i;
 const threshold = Number(minBytes);
+const brotliEnabled = !['false', '0', 'no', 'off'].includes((process.env.ASSET_BROTLI ?? 'true').toLowerCase());
 
 let count = 0;
 let originalBytes = 0;
@@ -31,22 +32,28 @@ for (const name of readdirSync(dir).sort()) {
 
     const source = readFileSync(file);
     const gzip = gzipSync(source, { level: 9 });
-    const brotli = brotliCompressSync(source, {
-        params: {
-            [constants.BROTLI_PARAM_QUALITY]: 11,
-            [constants.BROTLI_PARAM_SIZE_HINT]: source.length,
-        },
-    });
-
     writeFileSync(`${file}.gz`, gzip);
-    writeFileSync(`${file}.br`, brotli);
+
+    let brotliBytes = 0;
+
+    if (brotliEnabled) {
+        const brotli = brotliCompressSync(source, {
+            params: {
+                [constants.BROTLI_PARAM_QUALITY]: 11,
+                [constants.BROTLI_PARAM_SIZE_HINT]: source.length,
+            },
+        });
+
+        writeFileSync(`${file}.br`, brotli);
+        brotliBytes = brotli.length;
+    }
 
     count += 1;
     originalBytes += source.length;
-    compressedBytes += gzip.length + brotli.length;
+    compressedBytes += gzip.length + brotliBytes;
 
     console.log(
-        `${name}: ${source.length} -> gzip ${gzip.length}, brotli ${brotli.length}`,
+        `${name}: ${source.length} -> gzip ${gzip.length}${brotliEnabled ? `, brotli ${brotliBytes}` : ''}`,
     );
 }
 

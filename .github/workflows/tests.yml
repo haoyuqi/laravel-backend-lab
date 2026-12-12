@@ -688,6 +688,23 @@ jobs:
           check-latest: true
           cache: npm
 
+      - name: Verify gzip-only builds for Vite and Filament
+        env:
+          ASSET_BROTLI: 'false'
+        run: |
+          assets=$(mktemp -d)
+          trap 'rm -rf "$assets"' EXIT
+          mkdir "$assets/vite" "$assets/filament"
+          for stage in vite filament; do
+            cp docker/precompress.mjs "$assets/$stage/app.js"
+          done
+          node docker/precompress.mjs "$assets/vite"
+          sh docker/precompress.sh "$assets/filament"
+          for stage in vite filament; do
+            gzip -dc "$assets/$stage/app.js.gz" | cmp - "$assets/$stage/app.js"
+            test ! -e "$assets/$stage/app.js.br"
+          done
+
       - name: Prepare container browser test
         run: |
           npm ci --no-audit --no-fund
