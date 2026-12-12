@@ -119,3 +119,19 @@ Laravel Backend Lab is open-source software licensed under the
 Thanks to [JetBrains](https://www.jetbrains.com/) for supporting the project.
 
 Production Compose supports bundled or shared database networks and resource limits through a single private `.env`, without a server override file. See [deployment configuration](docs/compose.md#shared-docker-networks-and-resource-budgets).
+
+## Hosting static assets separately
+
+Leave `ASSET_URL` unset for same-origin assets. To use a trusted static host,
+set e.g. `ASSET_URL=https://static.example.org/lab` before `npm run build` and
+when starting Laravel. Docker accepts `--build-arg ASSET_URL=...` and carries
+that value into PHP. Release builds read the public Actions variable of the
+same name. Keep the runtime value aligned with the build and rebuild to change
+it. Laravel uses this prefix for `asset()`, Filament assets and Vite entries.
+Vite also embeds it in bundled references.
+
+Before enabling, serve the matching public build, Filament JS and fonts, SVGs
+and published vendor assets under that prefix with correct MIME types and
+CORS for the application origin. Preserve version queries. Keep previous
+hashed files during rollouts. Exclude PHP, storage, dynamic Livewire routes
+and authenticated requests from the static host.
