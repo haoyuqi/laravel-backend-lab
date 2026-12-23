@@ -11,6 +11,7 @@ FROM php:${PHP_VERSION}-fpm-alpine AS base
 COPY --from=composer:2 /usr/bin/composer /usr/local/bin/composer
 COPY --from=mlocati/php-extension-installer:2 /usr/bin/install-php-extensions /usr/local/bin/
 
+# Pin redis-6.3.0: PECL stable.txt lags behind 6.4.0, shifting install-php-extensions configure prompts.
 RUN apk upgrade --no-cache \
     && apk add --no-cache \
         nginx \
@@ -34,7 +35,7 @@ RUN apk upgrade --no-cache \
         pdo_pgsql \
         pdo_sqlite \
         posix \
-        redis \
+        redis-6.3.0 \
         xmlreader \
         zip \
     && rm /usr/local/bin/install-php-extensions \
