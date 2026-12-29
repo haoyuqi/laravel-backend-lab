@@ -2,7 +2,7 @@ name: Coverage badge
 
 on:
   workflow_run:
-    workflows: [Tests]
+    workflows: [Tests, Daily full test]
     types: [completed]
     branches: [master]
 

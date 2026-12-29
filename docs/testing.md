@@ -79,6 +79,10 @@ requirements.
 
 `.github/workflows/tests.yml` runs:
 
+- `Daily full test` on its existing daily schedule; it calls the reusable
+  `Tests` workflow;
+- `Tests` for push, pull request, manual, and reusable workflow runs;
+
 - release-script and container-image unit tests;
 - Pint;
 - a production installation smoke test;

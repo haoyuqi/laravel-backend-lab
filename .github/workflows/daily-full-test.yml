@@ -1,0 +1,13 @@
+name: Daily full test
+
+on:
+  schedule:
+    # 19:46 UTC is 03:46 Asia/Shanghai on the following day.
+    - cron: '46 19 * * *'
+
+permissions:
+  contents: read
+
+jobs:
+  tests:
+    uses: ./.github/workflows/tests.yml
