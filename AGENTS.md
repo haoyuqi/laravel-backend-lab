@@ -72,8 +72,7 @@ actually run, their results, and any unverified scope.
 
 - `master` is the only long-lived code branch. Create short-lived branches from
   `master` and open pull requests targeting `master`.
-- Branch names use `<type>/<issue-number>-<kebab-case-description>` (or
-  `<type>/<kebab-case-description>` when no issue exists). Supported types:
+- Branch names use `<type>/<kebab-case-description>`. Supported types:
   `feat`, `fix`, `docs`, `style`, `refactor`, `perf`, `test`, `chore`.
 - Commit messages and pull request titles follow Conventional Commits:
   `<type>(<scope>): <imperative summary>` in lowercase English, without a
