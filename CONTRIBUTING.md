@@ -5,8 +5,7 @@
 `master` is the only long-lived branch. Create short-lived branches from
 `master` and open pull requests against it. GitHub deletes merged branches.
 
-Branch names use `<type>/<issue-number>-<kebab-case-description>`, or
-`<type>/<kebab-case-description>` when there is no issue. Supported types:
+Branch names use `<type>/<kebab-case-description>`. Supported types:
 `feat`, `fix`, `docs`, `style`, `refactor`, `perf`, `test`, `chore`.
 
 Commit messages and pull request titles use Conventional Commits:
